@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tempo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 300px;
+      background: linear-gradient(145deg, #0d0f14 0%, #141720 100%);
+      color: #e8e4d9;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 20px 20px 16px;
+      background: linear-gradient(90deg, rgba(255, 200, 50, 0.08) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(255, 200, 50, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      font-size: 32px;
+      filter: drop-shadow(0 0 12px rgba(255, 200, 50, 0.7));
+    }
+
+    .logo-text {
+      flex: 1;
+    }
+
+    .logo-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffc832;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: rgba(232, 228, 217, 0.4);
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .badge {
+      background: rgba(74, 222, 128, 0.15);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      color: #4ade80;
+      font-size: 9px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: rgba(232, 228, 217, 0.3);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #ffc832 0%, #ff9900 100%);
+      border: none;
+      border-radius: 10px;
+      color: #0d0f14;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(255, 200, 50, 0.3);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      color: rgba(232, 228, 217, 0.7);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 200, 50, 0.06);
+      border-color: rgba(255, 200, 50, 0.2);
+      color: #e8e4d9;
+    }
+
+    .depth-section {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .depth-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .depth-btn {
+      flex: 1;
+      padding: 8px 4px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      color: rgba(232, 228, 217, 0.5);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .depth-btn.active {
+      background: rgba(255, 200, 50, 0.12);
+      border-color: rgba(255, 200, 50, 0.3);
+      color: #ffc832;
+      font-weight: 600;
+    }
+
+    .depth-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.07);
+      color: #e8e4d9;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .info-card-icon {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .info-card-title {
+      font-size: 10px;
+      color: rgba(232, 228, 217, 0.4);
+      margin-bottom: 2px;
+    }
+
+    .info-card-value {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffc832;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .strategies-section {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .strategy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .strategy-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 11px;
+      color: rgba(232, 228, 217, 0.5);
+      line-height: 1.4;
+    }
+
+    .strategy-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 200, 50, 0.5);
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .footer {
+      padding: 12px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-text {
+      font-size: 9px;
+      color: rgba(232, 228, 217, 0.2);
+      letter-spacing: 0.5px;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: rgba(74, 222, 128, 0.7);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 6px #4ade80;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    #not-chess-msg {
+      display: none;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .not-chess-icon { font-size: 32px; margin-bottom: 8px; }
+    .not-chess-text { font-size: 12px; color: rgba(232, 228, 217, 0.4); line-height: 1.5; }
+    .not-chess-link { color: #ffc832; text-decoration: none; font-size: 12px; margin-top: 8px; display: inline-block; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-icon">♟</div>
+  <div class="logo-text">
+    <div class="logo-name">Tempo</div>
+    <div class="logo-sub">Analyse en temps réel · Chess.com</div>
+  </div>
+  <div class="badge">v1.0</div>
+</div>
+
+<div id="main-content" class="body">
+
+  <div>
+    <div class="section-title">Contrôles</div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <button class="btn-primary" id="btn-toggle-panel">
+        <span>👁</span> Afficher/Masquer le panel
+      </button>
+      <button class="btn-secondary" id="btn-analyze-now">
+        <span>🔍</span> Analyser maintenant
+      </button>
+    </div>
+  </div>
+
+  <div class="depth-section">
+    <div class="section-title">Profondeur d'analyse</div>
+    <div class="depth-row">
+      <div class="depth-btn" data-depth="2">Rapide<br><span style="font-size:9px;opacity:0.6">prof. 2</span></div>
+      <div class="depth-btn" data-depth="3">Normal<br><span style="font-size:9px;opacity:0.6">prof. 3</span></div>
+      <div class="depth-btn active" data-depth="4">Fort<br><span style="font-size:9px;opacity:0.6">prof. 4</span></div>
+      <div class="depth-btn" data-depth="5">Expert<br><span style="font-size:9px;opacity:0.6">prof. 5</span></div>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-icon">⚙️</div>
+      <div class="info-card-title">Algorithme</div>
+      <div class="info-card-value">Alpha-Beta</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🧠</div>
+      <div class="info-card-title">Évaluation</div>
+      <div class="info-card-value">PST + Struct</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🔢</div>
+      <div class="info-card-title">Suggestions</div>
+      <div class="info-card-value">Top 3 coups</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">⚡</div>
+      <div class="info-card-title">Quiescence</div>
+      <div class="info-card-value">Activée</div>
+    </div>
+  </div>
+
+  <div class="strategies-section">
+    <div class="section-title">Stratégies intégrées</div>
+    <div class="strategy-list">
+      <div class="strategy-item"><div class="strategy-dot"></div>Contrôle du centre (e4, d4, c4)</div>
+      <div class="strategy-item"><div class="strategy-dot"></div>Développement des pièces mineures</div>
+      <div class="strategy-item"><div class="strategy-dot"></div>Sécurité du roi (roque prioritaire)</div>
+      <div class="strategy-item"><div class="strategy-dot"></div>Structure de pions (éviter doublons)</div>
+      <div class="strategy-item"><div class="strategy-dot"></div>Fins de partie vs milieu de partie</div>
+      <div class="strategy-item"><div class="strategy-dot"></div>Échanges matériels (valeurs)</div>
+    </div>
+  </div>
+
+</div>
+
+<div id="not-chess-msg">
+  <div class="not-chess-icon">♟️</div>
+  <div class="not-chess-text">
+    Cette extension fonctionne uniquement sur Chess.com.<br>
+    Naviguez vers une partie pour l'activer.
+  </div>
+  <a class="not-chess-link" href="https://www.chess.com/play" target="_blank">→ Aller sur Chess.com</a>
+</div>
+
+<div class="footer">
+  <div class="footer-text">Tempo · JavaScript Engine</div>
+  <div class="status-indicator">
+    <div class="status-dot"></div>
+    <span>Actif</span>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CHROME WEB STORE — TEMPO CHESS ANALYSIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CATEGORY: Productivity  (ou Gaming)
+
+─── NAME (45 chars max) ───────────────────
+Tempo — Chess Analysis for chess.com
+
+─── SHORT DESCRIPTION (132 chars max) ─────
+Real-time chess analysis on chess.com. Best move suggestions, board arrows & evaluation. Free for 10 moves per game.
+
+─── FULL DESCRIPTION ──────────────────────
+♟ Tempo — Real-time Chess Analysis
+
+Tempo analyses your chess.com games in real time and suggests the best move directly on the board — no copy-paste, no tab switching.
+
+✅ HOW IT WORKS
+• Open any chess.com game (live, puzzle, or computer)
+• A floating panel appears with the best move suggestion
+• A golden arrow is drawn on the board showing exactly where to play
+• The engine evaluates your position and detects forced mates
+
+🎯 FEATURES
+• Best move with engine evaluation (+1.20, M3…)
+• SVG arrow drawn directly on the board
+• Position evaluation bar (who's winning)
+• Forced mate detection (M1, M2, M3…)
+• Works on live games, puzzles, and computer games
+• Detects your color automatically
+• Draggable floating panel — minimise with one click
+• Avoids draws by repetition — always plays for the win
+
+⚙️ ANALYSIS DEPTH
+• ⚡ Quick — instant suggestions
+• ⚙ Normal — balanced
+• 🧠 Strong — deep analysis (default)
+• 🔬 Expert — maximum depth
+
+💎 FREE & PREMIUM
+The first 10 moves of each game are completely free.
+Unlock unlimited analysis with Tempo Premium.
+
+🔒 PRIVACY
+Tempo works 100% locally. No data is sent to any server.
+The chess engine runs directly in your browser.
+
+─── KEYWORDS (to include naturally in description) ─
+chess analysis, chess.com extension, best move chess,
+chess engine chrome, chess helper, chess hint,
+real-time chess analysis, chess move suggestion,
+chess evaluation bar, chess arrows, chess coach,
+chess improvement, chess.com helper, chess assistant,
+chess puzzle helper, chess computer analysis
+
+─── TAGS ──────────────────────────────────
+chess, chess.com, analysis, engine, best move,
+evaluation, arrow, hint, improvement, coach
+
+─── SCREENSHOTS CAPTIONS ──────────────────
+1. "Tempo suggests the best move with a golden arrow directly on the board"
+2. "The floating panel shows move evaluation and forced mates"
+3. "Works on live games, puzzles, and computer games"
+4. "Minimise the panel with one click to play freely"
